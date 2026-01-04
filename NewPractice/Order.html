@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Order Practice</title>  
+</head>
+<body>
+
+    <p>What is your order?</p>
+    
+    <button onclick="
+    orderTotal += 10;
+    console.log(`Order Total: ${orderTotal}`);
+    ">coffee</button>
+
+    <button onclick="
+    orderTotal += 15;
+    console.log(`Order Total: ${orderTotal}`);
+    ">sandwich</button>
+
+    <button onclick="
+    orderTotal += 20;
+    console.log(`Order Total: ${orderTotal}`)
+    ">cake</button>
+
+    <button onclick="
+    console.log(`Final Order Total Including tax: ${orderTotal * (1 + tax)}`);
+    ">Place Order</button>
+
+    <script>
+        const coffee = 10;
+        const sandwich = 15;
+        const cake = 20;
+
+        const tax = 0.10;
+
+        let orderTotal = 0;
+    </script>   
+</body>
+</html>

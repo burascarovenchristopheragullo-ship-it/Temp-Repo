@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <title>ForEach</title>
+
+    <body>
+
+        <button class="start">Click Me</button>
+        <button class="start">Click Me</button>
+        <button class="start">Click Me</button>
+
+        <p class="message"></p>
+        <script>
+            const buttons = document.querySelectorAll('.start');
+            const message = document.querySelector('.message');
+
+            buttons.forEach((button, index) => {
+                button.addEventListener('click', () => {
+                    message.textContent = `Button ${index + 1} clicked!`;
+                });
+            });
+        </script>
+        </body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Task Manager</title>
+
+        <style>
+            .boxTask {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 0 5px 0 5px;
+                align-items: center;
+                gap: 20px;
+                border: 2px black;
+                border-radius: 3px;
+                margin: 5px;
+                height: 30px;
+                width: 250px;
+                box-shadow: 2px 2px 5px grey;
+            }
+            .boxTask:hover {
+                scale: 105%;
+            }
+            .deleteBtn {
+                background-color: red;
+                border: 2px;
+                border-radius: 2px;
+            }
+            .addBtn {
+                background-color: green;
+                color: white;
+                border: 1px black;
+                border-radius: 3px;
+                height: 20px;
+                width: 40px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <h1>To-Do List</h1>
+
+        <input type="text" class="taskName" placeholder="Enter task name"
+        onkeydown="
+        if (event.key === 'Enter') {
+            addTask();
+        }
+        ">
+        <button class="addBtn" onclick="addTask()">Add</button>
+
+        <div class="taskList">
+
+        </div>
+        <div class="message">
+
+        </div>
+        <script>
+            const arrTask = [];
+            const taskDivList = document.querySelector('.taskList');
+            const storedTasks = JSON.parse(localStorage.getItem('tasks'));
+
+                if (storedTasks) {
+                    arrTask.push(...storedTasks);
+                    updateTaskList();
+                }
+
+                console.log(typeof(console.log));
+            function addTask() {
+                const inputTask = document.querySelector('.taskName').value;
+
+                if (inputTask === '') {
+                    toastMessage();
+                    return;
+                } else {
+                    arrTask.push(inputTask); 
+                    localStorage.setItem('tasks', JSON.stringify(arrTask));
+                }
+                document.querySelector('.taskName').value = '';               
+                updateTaskList();
+            }
+            
+            function toastMessage() {
+                const message = document.querySelector('.message'); 
+                message.style.position = 'fixed';
+                message.style.top = '10px';
+                message.style.right = '10px';
+                message.style.backgroundColor = 'green';
+                message.style.color = 'white';
+                message.style.border = '2px';
+                message.style.heigth = '30px';
+                message.style.padding = '5px';
+                message.style.borderRadius = '5px';
+                message.style.boxShadow = '2px 2px 5px grey';
+                message.textContent = 'Please enter a task name';
+            }
+
+            function updateTaskList() {
+                let html = '';
+                for (let i = 0; i < arrTask.length; i++) {
+                    html += `<div class="boxTask"> <input type="checkbox"><p>${arrTask[i]}</p>
+                    <button class="deleteBtn" onclick="deleteTask(${i});">
+                        Delete</button> </div>`;
+                }
+
+                taskDivList.innerHTML = html;
+            }
+
+            function deleteTask(index) {
+                arrTask.splice(index, 1);
+                localStorage.setItem('tasks', JSON.stringify(arrTask));
+                updateTaskList();
+            }
+        </script>
+    </body>
+</html>

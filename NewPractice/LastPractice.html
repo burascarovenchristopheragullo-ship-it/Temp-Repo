@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Practice JavaScript</title>
+</head>
+<body>
+    <p>Pick Your Move</p>
+
+    <button onclick="
+    playgame('Rock');
+    ">Rock</button>
+
+    <button onclick="
+    playgame('Paper');
+    ">Paper</button>
+
+    <button onclick="
+    playgame('Scissor');
+    ">Scissor</button>
+
+    <button onclick="
+    updateScore();
+    ">Show Score</button>
+
+    <button onclick="
+    score.wins = 0; 
+    score.losses = 0;
+    score.ties = 0;
+    console.log('Score has been reset.');
+    ">Reset Score</button>
+
+    <script>
+
+        const score = JSON.parse(localStorage.getItem('score')) 
+        ||  {
+            wins: 0,
+            losses: 0,
+            ties: 0
+        };
+        
+    function updateScore() {
+        alert(`Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`);
+    }
+
+    function playgame(Move) {
+        
+    const computerMoves = computerplay();
+
+    if (Move === 'Rock') {
+        if (computerMoves === 'Rock') {
+            result = 'You Tie!';
+        } else if (computerMoves === 'Paper') {
+            result = 'You Lose!';
+        } else {
+            result = 'You Win!';
+        }
+
+    } else if (Move === 'Paper') {
+        if (computerMoves === 'Rock') {
+            result = 'You Win!';
+        } else if (computerMoves === 'Paper') {
+            result = 'You Tie!';
+        } else {
+            result = 'You Lose!';
+        }
+   
+    } else {
+        if (computerMoves === 'Rock') {
+            result = 'You Lose!';
+        } else if (computerMoves === 'Paper') {
+            result = 'You Win!';
+        } else {
+            result = 'You Tie!';
+        }
+    }
+
+    if (result === 'You Win1') {
+        score.wins++;
+    } else if (result === 'You Lose!') {
+        score.losses++;
+    } else {
+        score.ties++;
+    }
+
+    localStorage.setItem('score', JSON.stringify(score));
+
+    alert(`You picked ${Move}, Computer picked: ${computerMoves} ${result}` );
+}
+
+
+
+    function computerplay() {
+    let randomNumbers = Math.floor(Math.random() * 3) + 1;
+
+    if (randomNumbers === 1) {
+        computerMoves = 'Rock';
+    } else if (randomNumbers === 2) {
+        computerMoves = 'Paper';
+    } else {
+        computerMoves = 'Scissor';
+    }
+
+    return computerMoves;
+}
+    </script>
+</body>
+</html>

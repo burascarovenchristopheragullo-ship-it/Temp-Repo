@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>ATM Simulator</title>
+</head>
+<body>
+  <h1>ATM Simulator</h1>
+
+  <input type="number" placeholder="Enter amount" class="amountInput">
+  
+  <div>
+    <button class="depositBtn">Deposit</button>
+    <button class="withdrawBtn">Withdraw</button>
+    <button class="checkBalanceBtn">Check Balance</button>
+    <button class="resetBtn">Reset</button>
+  </div>
+
+  <p class="message"></p>
+
+  <script>
+    let Balance = 0;
+
+    let AmountInput = document.querySelector('.amountInput');
+    let Deposit = document.querySelector('.depositBtn');
+    let Withdraw = document.querySelector('.withdrawBtn');
+    let Check = document.querySelector('.checkBalanceBtn');
+    let Reset = document.querySelector('.resetBtn');
+    let Message = document.querySelector('.message');
+
+    let Amount = Number(AmountInput.value);
+    
+    Deposit.addEventListener('click', function(){
+        Message.textContent =  'Enter Amount: ';
+
+        let Amount = Number(AmountInput.value);
+
+        if (Amount > 0) {
+            Balance += Amount;
+            Message.textContent = 'successfully deposited' + Amount;
+            AmountInput.value = '';
+        } else {
+            Message.textContent = 'Please Enter Valid Amount';
+        }
+    });
+
+    
+    Withdraw.addEventListener('click', function(){
+        Message.textContent = 'Enter Amount: ';
+
+        let Amount = Number(AmountInput.value);
+
+        if (Balance > 0 && Amount <= Balance) {
+            Balance -= Amount;
+            Message.textContent = 'successfully withdrawn' + Amount;
+        } else {
+            Message.textContent = 'Not Enough Balance';
+            return;
+        }
+    })
+
+    Check.addEventListener('click', function(){
+        Message.textContent = 'Balance: ' + Balance;
+    })
+
+    Reset.addEventListener('click', function(){
+        Balance =0;
+        Message.textContent = 'Balance has been Reset to 0';
+        AmountInput.value = '';
+    })
+    
+  </script>
+</body>
+</html>

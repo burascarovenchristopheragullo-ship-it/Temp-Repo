@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Practice</title>
+    </head>
+
+    <body>
+        <input class="studName" placeholder="Enter name">
+        <input class="studAge" placeholder="Enter age">
+        <input class="studGrade" placeholder="Enter grade">
+
+        <button>Add Student</button>
+
+        <div class="divList"></div>
+
+        <select>
+            <option>Select</option>
+            <option>Below 90 Grades</option>
+            <option>Above 90 Grades</option>
+            <option>Below 18 Age</option>
+            <option>Above 18 Age</option>
+        </select>
+        <script>
+            const button = document.querySelector('button');
+            const arrStudent = [];
+            const divList = document.querySelector('.divList');
+
+            const addStudent = () => {
+                const inputName = document.querySelector('.studName').value;
+                const inputAge = document.querySelector('.studAge').value;
+                const inputGrade = document.querySelector('.studGrade').value;
+
+                arrStudent.push({
+                    Name: inputName,
+                    Age: inputAge,
+                    Grade: inputGrade
+                });
+
+                renderList();
+            }
+
+            const renderList = () => {
+
+                let html = '';
+                for (let i = 0; i < arrStudent.length; i++) {
+                    html += `<p>${arrStudent[i].Name} ${arrStudent[i].Age}
+                    ${arrStudent[i].Grade} <button onclick="deleteStudent(${i})">Delete</button></p>`;
+                }
+                divList.innerHTML = html;
+            }
+
+            const deleteStudent = (index) => {
+                arrStudent.splice(index, 1);
+                renderList();
+            }
+
+            button.addEventListener('click', () => {
+                addStudent();
+            })
+
+            const selectElement = document.querySelector('select');
+
+                selectElement.addEventListener('change', (event) => {
+                    const selectedOption = event.target.value;
+                    
+                    let filteredStudents = arrStudent; // Default to all students
+                    
+                    if (selectedOption === 'Below 90 Grades') {
+                        filteredStudents = arrStudent.filter(student => Number(student.Grade) < 90);
+                    } else if (selectedOption === 'Above 90 Grades') {
+                        filteredStudents = arrStudent.filter(student => Number(student.Grade) >= 90);
+                    } else if (selectedOption === 'Below 18 Age') {
+                        filteredStudents = arrStudent.filter(student => Number(student.Age) < 18);
+                    } else if (selectedOption === 'Above 18 Age') {
+                        filteredStudents = arrStudent.filter(student => Number(student.Age) >= 18);
+                    }
+                    
+                    renderFilteredList(filteredStudents);
+                });
+
+                // New function to render filtered data
+                const renderFilteredList = (students) => {
+                    let html = '';
+                    for (let i = 0; i < students.length; i++) {
+                        html += `<p>${students[i].Name} ${students[i].Age} ${students[i].Grade}</p>`;
+                    }
+                    divList.innerHTML = html;
+                }
+        </script> 
+    </body>
+</html>

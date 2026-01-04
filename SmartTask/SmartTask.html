@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Smart Task Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f7ff;
+        }
+        .title {
+            color: lightblue;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .info {
+            color: gray;
+            font-size: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid lightgray;
+            background-color: white;
+            border-radius: 5px;
+            height: 400px;
+            width: 500px;
+            box-shadow: 2px 2px 0 2px lightgray;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .taskName {
+            display: inline-block;
+            padding: 8px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            height: 18px;
+        }
+        .taskPriority {
+            padding: 8px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            height: 34px;
+            width: 400px;
+        }
+        .btnAdd {
+            padding: 8px 12px;
+            font-size: 14px;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 95px;
+        }
+        .TaskCard {
+            display: grid;
+            grid-template-columns: 30px 300px 100px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            height: 100px;
+        }
+        .btnDelete {
+            padding: 6px 10px;
+            font-size: 12px;
+            color: white;
+            background-color: #dc3545;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0;
+        }
+        .TaskCard:hover .btnDelete {
+            opacity: 1;
+        }
+        .titleDiv {
+            display: flex;
+            flex-direction: column;
+        }
+        .Priority {
+            display: inline-block;
+            color: white;
+            font-size: 15px;
+            padding: 5px;
+            border-radius: 10px;
+            width: 100px;
+            text-align: center;
+        }
+        .taskList {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <p class="title">Smart Task Manager</p>
+    <p class="info">Organize your tasks with intelligent priority management</p>
+
+    <div class="container">
+        <input class="taskName" placeholder="What needs to be done?" onkeydown="
+            if (event.key === 'Enter') {
+                addTask();
+                renderTasks();
+            }
+            ">
+        <div>
+        <select class="taskPriority">
+            <option value="Low">🟢 Low Priority</option>
+            <option value="Medium">🟡 Medium Priority</option>
+            <option value="High">🔴 High Priority</option>
+        </select>
+        <button class="btnAdd">Add Task</button>
+    </div>
+
+    <div class="taskList">
+        <select class="filter" style="opacity: 0;">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+    </div>
+    </div>
+
+    <script>
+        const arrTask = JSON.parse(localStorage.getItem('taskList')) || [];
+        const button = document.querySelector('button.btnAdd');
+        const taskListDiv = document.querySelector('.taskList');
+        const filterSelect = document.querySelector('.filter');
+
+        filterSelect.addEventListener('change', () => {
+            const selectedPriority = filterSelect.value;
+            const filteredTasks = arrTask.filter(task => task.Priority === selectedPriority || selectedPriority === 'All');
+
+            if (taskListDiv === 0) {
+                filterSelect.style.opacity = 0;   
+            } else {
+                filterSelect.style.opacity = 1;
+            }
+            renderFilteredTasks(filteredTasks);
+        });
+
+        renderTasks();
+
+        button.addEventListener('click', () => {
+            addTask();
+            renderTasks();
+        });
+        function addTask() {
+            const taskNameInput = document.querySelector('.taskName').value;
+            const taskPrioritySelect = document.querySelector('.taskPriority').value;
+
+            if (taskNameInput.trim() === '') {
+                alert('Please enter a task name.');
+                return;
+            } else {
+            arrTask.push({
+                Name: taskNameInput,
+                Priority: taskPrioritySelect,
+                Status: 'False'
+            });
+            }
+
+            localStorage.setItem('taskList', JSON.stringify(arrTask));
+            document.querySelector('.taskName').value = '';
+            renderTasks();
+        }
+
+        function renderTasks() {
+            arrTask.sort((a, b) => {
+                const priorityOrder = { 'High': 3, 'Medium': 2, 'Low': 1 };
+                return priorityOrder[b.Priority] - priorityOrder[a.Priority];
+            });
+            let PriorityColors = {
+                'High': 'red',
+                'Medium': 'orange',
+                'Low': 'green'
+            };
+            let html = '';
+            for (let i = 0; i < arrTask.length; i++) {
+                const isChecked = arrTask[i].Status === 'True' ? 'checked' : '';
+                const textStyle = arrTask[i].Status === 'True' ? 'text-decoration: line-through; opacity: 0.6;' : '';
+
+                html += `<div class="TaskCard" style="${textStyle}"><input type="checkbox" class="taskCheckbox" ${isChecked} onchange="toggleTask(${i})">
+                    <div class="titleDiv"><p>${arrTask[i].Name}</p>
+                     <p class="Priority" style="background-color: ${PriorityColors[arrTask[i].Priority]}">
+                        ${arrTask[i].Priority}</p></div>
+                <button class="btnDelete" onclick="deleteTask(${i})">Delete</button></p></div>`;
+            }
+            
+            taskListDiv.innerHTML = html;
+
+            const checkboxes = document.querySelectorAll('.taskCheckbox');
+                checkboxes.forEach(checkbox => {
+                    checkbox.addEventListener('change', (event) => {
+                        const taskCard = event.target.closest('.TaskCard');
+                        if (event.target.checked) {
+                            taskCard.style.textDecoration = 'line-through';
+                            taskCard.style.opacity = '0.6';
+                        } else {
+                            taskCard.style.textDecoration = 'none';
+                            taskCard.style.opacity = '1';
+                        }
+                    });
+                    localStorage.setItem('taskList', JSON.stringify(arrTask));
+                });
+        }
+        function toggleTask(index) {
+            arrTask[index].Status = arrTask[index].Status === 'True' ? 'False' : 'True';
+            localStorage.setItem('taskList', JSON.stringify(arrTask));
+            renderTasks();
+        }
+
+        function deleteTask(index) {
+            arrTask.splice(index, 1);
+            localStorage.setItem('taskList', JSON.stringify(arrTask));
+            renderTasks();
+        }
+
+        
+    </script>
+</body>
+</html>

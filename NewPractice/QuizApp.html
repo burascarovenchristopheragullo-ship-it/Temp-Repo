@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Quiz</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+      }
+      button {
+        margin: 5px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="Question"></p>
+
+    <button class="A"></button>
+    <button class="B"></button>
+    <button class="C"></button>
+    <button class="D"></button>
+    
+    <br><br>
+    <button class="Pques">Prev</button>
+    <button class="Nques">Next</button>
+
+    <p class="result"></p>
+
+    <script>
+      // Quiz data
+      const questions = [
+        {
+          question: "What is the capital of the Philippines?",
+          options: ["Cebu", "Manila", "Davao", "Baguio"],
+          answer: "Manila"
+        }
+      ];
+
+       let current = 0;
+      let score = 0;
+
+      const Question = document.querySelector('.Question');
+      const btnA = document.querySelector('.A');
+      const btnB = document.querySelector('.B');
+      const btnC = document.querySelector('.C');
+      const btnD = document.querySelector('.D');
+      const result = document.querySelector('.result');
+      const prevBtn = document.querySelector('.Pques');
+      const nextBtn = document.querySelector('.Nques');
+
+      // Load question
+      function loadQuestion() {
+        let q = questions[current];
+        Question.textContent = q.question;
+        btnA.teCxtontent = q.options[0];
+        btnB.textContent = q.options[1];
+        btnC.textContent = q.options[2];
+        btnD.textContent = q.options[3];
+        result.textContent = "";
+      }
+
+      // Check answer
+      function checkAnswer(selected) {
+        if (selected === questions[current].answer) {
+          result.textContent = "✅ Correct!";
+          score++;
+        } else {
+          result.textContent = "❌ Wrong! The correct answer is " + questions[current].answer;
+        }
+      }
+
+      // Button events
+      btnA.addEventListener('click', () => checkAnswer(btnA.textContent));
+      btnB.addEventListener('click', () => checkAnswer(btnB.textContent));
+      btnC.addEventListener('click', () => checkAnswer(btnC.textContent));
+      btnD.addEventListener('click', () => checkAnswer(btnD.textContent));
+
+      prevBtn.addEventListener('click', () => {
+        if (current > 0) {
+          current--;
+          loadQuestion();
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (current < questions.length - 1) {
+          current++;
+          loadQuestion();
+        } else {
+          result.textContent = "Quiz finished! Your score: " + score + "/" + questions.length;
+        }
+      });
+
+      // Initialize
+      loadQuestion();
+    </script>
+  </body>
+</html>

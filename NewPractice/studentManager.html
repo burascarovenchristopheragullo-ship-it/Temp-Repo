@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Student Manager</title>
+    </head>
+    <body>
+        <h1>Student Manager</h1>
+
+        <label for="studentName">Student Name:</label>
+        <input type="text" class="studentName" id="studentName"
+         placeholder="Enter student name">
+         <input type="number" class="studentAge"
+         placeholder="Enter student age">
+         <input type="number" class="studentGrade"
+         placeholder="Enter student grade">
+
+         <button onclick="addStudent()">Add Student</button>
+
+         <div class="studentList">
+
+            <select>
+                <option>Select</option>
+                <option>Grades</option>
+                <option>Age</option>
+            </select>
+
+         </div>
+        <script>
+            const arrStudents = [];
+            const studentListDiv = document.querySelector('.studentList');
+            
+            function addStudent() {
+                const inputName = document.querySelector('.studentName').value;
+                const inputAge = document.querySelector('.studentAge').value;
+                const inputGrade = document.querySelector('.studentGrade').value;
+
+                const student = {
+                    name: inputName,
+                    age: inputAge,
+                    grade: inputGrade
+                }
+
+                if (inputName === '' || inputAge === '' || inputGrade === '') {
+                    alert('Please fill in all fields');
+                    return;
+                } else {
+                arrStudents.push(student);
+                updateList();
+                console.log(arrStudents);
+                console.log(typeof(arrStudents));
+                }
+            }
+
+            function updateList() {
+                let html = '';
+                for(let i = 0; i < arrStudents.length; i++) {
+                    html += `<p>${arrStudents[i].name} ${arrStudents[i].age} ${arrStudents[i].grade}</p>
+                    <button onclick="deleteRecord(${i});">Delete</button>`
+                }
+                studentListDiv.innerHTML = html;
+            }
+
+            function deleteRecord(index) {
+                     arrStudents.splice(index, 1)
+                     updateList();
+            }
+        </script>
+    </body>
+</html>

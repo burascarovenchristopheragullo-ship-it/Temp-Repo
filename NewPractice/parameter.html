@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Practice JavaScript functions</title>
+</head>
+<body>
+    <button onclick="
+        console.log(product.name);
+        ">Show Name</button>
+
+        <button onclick="
+        console.log(product.price);
+        ".>Show Price</button>
+
+        <button onclick="
+        console.log(product.description);
+        ">Show Description</button>
+
+        <button onclick="
+        console.log(product.stock);
+        ">Show Stock</button>
+    <script>
+        const product = {
+            name: 'Laptop',
+            price: 1200,
+            description: 'A high-performance laptop',
+            stock: 30,
+            rating: {
+                stars: 4.5,
+                reviews: 150
+            }
+        }
+
+        product.NewProperty = true;
+        console.log(product);
+        console.log(product.rating.stars);
+        console.log(product.rating.reviews);
+
+        console.log(product['name']);
+
+        console.log(JSON.stringify(product));
+    </script>
+    </body>
+</html>

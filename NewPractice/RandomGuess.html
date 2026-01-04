@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Guess</title>
+        <style>
+            .Bro {
+                width: 300px;
+                font-size: 20px;
+            }
+            .buttonbox {
+                display: flex;
+                flex-direction: row;
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+        <input type="number" placeholder="Enter Guess" class="Bro">
+        <div class="buttonbox">
+        <button class="Submit">Submit</button>
+        <button class="Reset">Reset Game</button>
+        <button class="Clear">Clear</button>
+        <button class="History">Guess History</button>
+        </div>
+        </div>
+        <script>
+            let computermove = Math.floor(Math.random() * 100) + 1;
+            let playerguess = document.querySelector('.Bro');
+            let guessHistory = [];
+            const SubmitBtn = document.querySelector('.Submit');
+
+            SubmitBtn.addEventListener('click', function() {
+                const guess = Number(playerguess.value)
+                guessHistory.push(guess);
+
+            if (guess === computermove) {
+                alert('You Win')
+            } else if (guess > computermove) {
+                alert('Too High')
+            } else if (guess < computermove) {
+                alert('Too Low')
+            }
+            });
+
+            const ResetBtn = document.querySelector('.Reset');
+
+            ResetBtn.addEventListener('click', function(){
+                computermove = Math.floor(Math.random() * 100) + 1;
+                guessHistory = [];
+                alert('New Number was picked by the computer')
+            });
+
+            const ClearBtn = document.querySelector('.Clear');
+
+            ClearBtn.addEventListener('click', function() {
+                playerguess.value = ''
+            });
+
+            const HistoryBtn = document.querySelector('.History');
+
+            HistoryBtn.addEventListener('click', function(){
+                if (guessHistory.length === 0) {
+                    alert('No guess yet');
+                } else {
+                    alert('Your guesses: ' + guessHistory.join(', '));
+                }
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+        <style>
+           
+        </style>
+    </head>
+    <body>
+
+        <button onclick="UpDown('Button1', true)">+</button>
+        <input type="text" id="input1" value="0" readonly>
+        <button onclick="UpDown('Button1', false)">-</button>
+
+        <script>
+            function UpDown(ButtonId, increment) {
+                const inputfield = document.getElementById('input1');
+                let value = parseInt(inputfield.value);
+                
+                if ( value < 100 && increment) {
+                    value += 1;
+                }   else if (value > 0 && !increment) {
+                    value -= 1;
+                }
+                inputfield.value = value;
+            }
+        </script>
+    </body>
+    </html>

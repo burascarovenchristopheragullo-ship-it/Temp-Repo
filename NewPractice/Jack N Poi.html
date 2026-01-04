@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<title>Hi</title>
+
+    </head>
+    <body>
+        <button class="Subs" onclick="
+           Subscribe();
+            ">Subscribe</button>
+
+            <input class="order" type="number" 
+            placeholder="Enter your order"
+            onkeydown="
+            if (event.key === 'Enter') {
+                Calculate();
+            }
+            ">
+
+            <button onclick="Calculate();">Calculate Total</button>
+
+            <p class="total"></p>
+
+            <input type="text" onkeydown="
+            document.querySelector('.type').innerHTML = 'Wait';
+            ">
+
+            <p class="type"></p>
+            <button onmouseenter="
+            document.querySelector('.type').innerHTML = '';
+            " onmouseleave="
+            document.querySelector('.type').innerHTML = 'wait'; 
+            ">Reset</button>
+        <script>
+
+            function Experiment () {
+                alert('AHAHHAHAHA');
+            }
+
+            function Calculate() {
+                const Order = document.querySelector('.order');
+                let Total = Number(Order.value);
+
+                if (Total <= 50) {
+                    document.querySelector('.total').innerHTML = Total + 10;
+                } else {
+                    document.querySelector('.total').innerHTML = Order.value;
+                }
+            }
+
+
+            function Subscribe() {
+        const button = document.querySelector('.Subs')
+
+            if (button.innerHTML === 'Subscribe') {
+                button.innerHTML = 'Subscribed'
+            } else {
+                button.innerHTML = 'Subscribe'
+            }
+            }
+        </script>
+    </body>
+</html>   

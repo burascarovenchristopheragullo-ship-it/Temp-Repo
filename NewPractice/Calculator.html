@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculator</title>
+        <style>
+            .Numbers {
+                display: grid;
+                grid-template-columns: repeat(3, 100px);
+                grid-template-rows: repeat(5, 100px);
+                gap: 10px;
+                justify-content: center;
+                margin-top: 50px;
+            }
+            button {
+                font-size: 24px;
+                background-image: url(Tay.jpg);
+                background-size: cover;
+            }
+            .Display {
+                text-align: center;
+                margin-top: 20px;
+            }
+            input {
+                font-size: 24px;
+                width: 63px;
+                height: 50px;
+                text-align: center;
+                margin: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="Display">
+        <div class="AppearNum">
+        <input type="number" class="PutNum1" readonly>
+        <input type="" class="Operate">
+        <input type="number" class="PutNum2" readonly>
+        <input type="number" class="ResultBox" readonly>
+        </div>
+        <div class="Numbers">
+        <button onclick="setNum(0)">0</button>
+
+        <button onclick="setNum(1)">1</button>
+
+        <button onclick="setNum(2)">2</button>
+
+        <button onclick="setNum(3)">3</button>
+
+        <button onclick="setNum(4)">4</button>
+
+        <button onclick="setNum(5)">5</button>
+
+        <button onclick="setNum(6)">6</button>
+
+        <button onclick="setNum(7)">7</button>
+
+        <button onclick="setNum(8)">8</button>
+
+        <button onclick="setNum(9)">9</button>
+
+         <button onclick="setOperation('+')">+</button>
+
+        <button onclick="setOperation('-')">-</button>
+
+        <button onclick="setOperation('*')">x</button>
+
+        <button onclick="setOperation('/')">/</button>
+
+        <button onclick="Result('=')">=</button>
+
+        <button onclick="location.reload()">C</button>
+
+        </div>
+        </div>
+        <script>
+            let NumOne = '';
+            let NumTwo = '';
+            let Operation = '';            
+            
+            function setNum(PutNum) {
+            if (Operation === '') {
+                NumOne += PutNum;
+                document.querySelector('.PutNum1').value = NumOne;
+                console.log(`NumOne: ${NumOne}`);
+            } else {
+                NumTwo += PutNum;
+                document.querySelector('.PutNum2').value = NumTwo;
+                console.log(`NumTwo: ${NumTwo}`);
+            }
+        }
+            function setOperation(op) {
+                if (NumOne === '') {
+                    alert('Enter a number first before selecting an operation.');
+                    return;
+                }
+                Operation = op;
+                document.querySelector('.Operate').value = Operation;
+                console.log(`Operation: ${Operation}`);
+            }
+
+            function Result() {
+
+            let result;
+            const number1 = parseFloat(NumOne);
+            const number2 = parseFloat(NumTwo);
+
+            switch (Operation) {
+                case '+':
+                    result = number1 + number2;
+                    break;
+                case '-':
+                    result = number1 - number2;
+                    break;
+                case '*':
+                    result = number1 * number2;
+                    break;
+                case '/':
+                    if (number2 === 0) {
+                        document.querySelector('.ResultBox').value = 'Error';
+                        alert('Error: Division by zero');
+                        return;
+                    }
+                    result = number1 / number2;
+                    break;
+                default:
+                    document.querySelector('.ResultBox').value = 'Error';
+                    alert('Invalid operation');
+                    return;
+            }
+                document.querySelector('.ResultBox').value = result;
+                console.log(`Result: ${result}`);
+        }
+        </script>
+    </body>
+</html>

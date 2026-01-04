@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Arrow Function</title>
+    </head>
+    <body>
+
+        <h1>This is arrow Function Practice</h1>
+
+        <p class="message"></p>
+        <button onclick="showMessage()">Show Message</button>
+
+        <button onclick="clearMessage()">CLEAR</button>
+        <script>
+            const buttonElement  = document.querySelector('button');
+            const messageElement = document.querySelector('.message');
+
+            buttonElement.addEventListener('click', () => {
+                showMessage();
+            });
+
+            function showMessage() {
+                const displayMessage = () => {
+                    const arrMessages = ['Hello', 'Hi', 'Welcome', 'Sam',
+                        'Good Day', 'How are you?', 'Have a nice day!'
+                    ];
+                    const randomMessage = arrMessages[Math.floor
+                    (Math.random() * arrMessages.length)];
+                    messageElement.textContent = randomMessage;
+                }
+                displayMessage();
+            }
+
+            function clearMessage() {
+                const clear = () => {
+                    if (messageElement.textContent === '') {
+                        alert('Message is already clear!');
+                    } else {
+                        messageElement.textContent = '';
+                    } 
+                }
+                clear();
+            }
+        </script>
+    </body>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+            <input type="number" class="CartQuantity1" value="0" readonly>
+        
+            <button onclick="
+            document.querySelector('.CartQuantity1').value = CartQuantity;
+            console.log(`Cart Quantity: ${CartQuantity}`);   
+            ">Show Quantity</button>
+
+            <button onclick="
+            CartQuantity += 1;
+            document.querySelector('.CartQuantity1').value = CartQuantity;
+            console.log(`Cart Quantity: ${CartQuantity}`);
+            ">Add to cart</button>
+
+            <button onclick="
+            CartQuantity +=2;
+            document.querySelector('.CartQuantity1').value = CartQuantity;
+            console.log(`Cart Quantity: ${CartQuantity}`);
+            ">+2</button>
+
+            <button onclick="
+            CartQuantity +=5;
+            document.querySelector('.CartQuantity1').value = CartQuantity;
+            console.log(`Cart Quantity: ${CartQuantity}`);
+            ">+5</button>
+
+            <button onclick="
+            CartQuantity =0;
+            document.querySelector('.CartQuantity1').value = CartQuantity;
+            console.log(`Cart Quantity: ${CartQuantity}`);
+            ">Reset Quantity</button>
+        <script>
+            let CartQuantity = 0;
+
+            document.querySelector('.CartQuantity1').value = CartQuantity;
+        </script>
+    </body>
+</html>

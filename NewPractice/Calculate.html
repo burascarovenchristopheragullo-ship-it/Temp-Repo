@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Practice JavaScript</title>
+</head>
+<body>
+    <p>Pick Your Move</p>
+
+    <button onclick="
+    playgame('Rock');
+    ">Rock</button>
+
+    <button onclick="
+    playgame('Paper');
+    ">Paper</button>
+
+    <button onclick="
+    playgame('Scissor');
+    ">Scissor</button>
+
+    <script>
+
+    function playgame(Move) {
+        
+    const computerMoves = computerplay();
+
+    if (Move === 'Rock') {
+        if (computerMoves === 'Rock') {
+            result = 'You Tie!';
+        } else if (computerMoves === 'Paper') {
+            result = 'You Lose!';
+        } else {
+            result = 'You Win!';
+        }
+
+    } else if (Move === 'Paper') {
+        if (computerMoves === 'Rock') {
+            result = 'You Win!';
+        } else if (computerMoves === 'Paper') {
+            result = 'You Tie!';
+        } else {
+            result = 'You Lose!';
+        }
+   
+    } else {
+        if (computerMoves === 'Rock') {
+            result = 'You Lose!';
+        } else if (computerMoves === 'Paper') {
+            result = 'You Win!';
+        } else {
+            result = 'You Tie!';
+        }
+    }
+    alert(`You picked ${Move}, Computer picked: ${computerMoves} ${result}` );
+}
+
+
+
+    function computerplay() {
+    let randomNumbers = Math.floor(Math.random() * 3) + 1;
+
+    if (randomNumbers === 1) {
+        computerMoves = 'Rock';
+    } else if (randomNumbers === 2) {
+        computerMoves = 'Paper';
+    } else {
+        computerMoves = 'Scissor';
+    }
+
+    return computerMoves;
+}
+    </script>
+</body>
+</html>

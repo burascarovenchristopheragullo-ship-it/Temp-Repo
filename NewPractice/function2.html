@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Function</title>
+    </head>
+    <body>
+        <div>
+        <button onclick="UpDown(this, true)">+5</button>
+        <input type="number" class="bet-text" value="0" readonly>
+        <button onclick="UpDown(this, false)">-5</button>
+        </div>
+
+        <div>
+        <button onclick="UpDown(this, true)">+5</button>
+        <input type="number" class="bet-text" value="0" readonly>
+        <button onclick="UpDown(this, false)">-5</button>
+        </div>
+        <script>
+        function UpDown(button, increment) {
+
+            const container = button.parentElement;
+            const betamount = container.querySelector('.bet-text');
+
+            let value = parseInt(betamount.value);
+
+            if (value < 100 && increment) {
+                value += 5;
+            } else if (value > 0 && !increment) {
+               value -= 5;
+            }
+            betamount.value = value;
+        }
+        </script>
+    </body>
+</html>

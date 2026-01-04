@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Color Game</title>
+        <style>
+            p {
+                text-align: center;
+                font-size: 3rem;
+                font-weight: bold;
+                height: 20vh;
+                padding-top: 80px;
+            }
+            .Red {
+                background-color: red;
+            }
+            .Blue {
+                background-color: Blue;
+            }
+            .Yellow {
+                background-color: Yellow;
+            }
+            .Pink {
+                background-color: pink;
+            }
+            .Green {
+                background-color: green;
+            }
+            .White {
+                background-color: white;
+            }
+            .Color-Container {
+                display: grid;
+                grid-template-columns: repeat(3, auto);
+                grid-template-rows: repeat(2, auto);
+                gap: 20px;
+                max-width: 70%;
+            }
+            .Betbox {
+                display: inline-block;
+                margin-left: 100px;
+                margin-bottom: 30px;
+            }
+            .Box1 {
+                border-radius: 50px;
+                border-width: 2px;
+                border-color: black;
+                border-style: solid;
+            }
+
+            h1 {
+                display: inline-block;
+            }
+            .Bigbox {
+                display: flex;
+                flex-direction: row;
+            }
+            .threebox {
+                display: flex;
+                flex-direction: row;
+                
+            }
+            .Color1, .Color2, .Color3 {
+                display: inline-block;
+                width: 50px;
+                height: 50px;
+            }
+            .Color1 {
+                background-color: black;
+            }
+            .Color2 {
+                background-color: blue;
+            }
+            .Color3 {
+                background-color: brown;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="BigBox">
+        <div class="Color-Container">
+        <div class="Box1">
+        <p class="Red">Red</p>
+        <div class="Betbox">
+        <button>-5</button>
+        <input type="number" class="bet" readonly>
+        <button>+5</button>
+        </div>
+        </div>
+
+        <div class="Box1">
+        <p class="Blue">Blue</p>
+        <div class="Betbox">
+        <button>-5</button>
+        <input type="number" class="bet" readonly>
+        <button>+5</button>
+        </div>
+        </div>
+
+        <div class="Box1">
+        <p class="Yellow">Yellow</p>
+        <div class="Betbox">
+        <button>-5</button>
+        <input type="number" class="bet" readonly>
+        <button>+5</button>
+        </div>
+        </div>
+
+        <div class="Box1">
+        <p class="Pink">pink</p>
+        <div class="Betbox">
+        <button>-5</button>
+        <input type="number" class="bet" readonly>
+        <button>+5</button>
+        </div>
+        </div>
+
+        <div class="Box1">
+        <p class="Green">green</p>
+        <div class="Betbox">
+        <button>-5</button>
+        <input type="number" class="bet" readonly>
+        <button>+5</button>
+        </div>
+        </div>
+
+        <div class="Box1">
+        <p class="White">White</p>
+        <div class="Betbox">
+        <button>-5</button>
+        <input type="number" class="bet" readonly>
+        <button>+5</button>
+        </div>
+        </div>
+        </div>
+
+        <h1>Winning Color</h1>
+        <div class="threebox">
+            <div class="Color1">
+                <div class="Color2">
+                    <div class="Color3">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <input type="number" value="100" class="Balance" readonly>
+        </div>
+        <script>
+            
+        </script>
+    </body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Expense Tracker</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+                background-color: #f0f7ff;
+                overflow-x: hidden;
+            }
+            .title {
+                display: flex;
+                flex-direction: row;
+                color: lightblue;
+                font-size: 20px;
+                font-weight: bold;
+                gap: 20px;
+                align-items: center;
+            }
+            .text1 {
+                color: gray;
+                font-size: 15px;
+                margin-left: 50px;
+            }
+            .TotalOverview {
+                display: flex;
+                flex-direction: row;
+                gap: 50px;
+                margin-top: 30px;
+            }
+            .TotalDiv, .monthlyDiv, .Category {
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+                margin-top: 30px;
+                border: 2px solid lightgray;
+                padding: 20px;
+                width: 400px;
+                border-radius: 10px;
+            }
+            .TotalDiv {
+                box-shadow: -6px 0 0 rgb(81, 0, 255);
+            }
+            .monthlyDiv {
+                box-shadow: -6px 0 0 rgb(255, 106, 0);
+                background-color: rgba(242, 255, 126, 0.364);
+            }
+            .Category {
+                box-shadow: -6px 0 0 rgb(255, 0, 0);
+                background-color: rgba(255, 126, 126, 0.364);
+            }
+            .addForm {
+                margin-top: 50px;
+                border: 2px solid lightgray;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 2px 2px 0 2px lightgray;
+            }
+            .inputForm {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(2, 1fr);
+                gap: 15px;
+                margin-top: 20px;
+            }
+            .field {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+            .field label {
+                font-size: 14px;
+            }
+            .field input {
+                padding: 8px;
+                font-size: 14px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+            }
+            .btnAddExpense {
+                margin-top: 20px;
+                padding: 10px 15px;
+                font-size: 14px;
+                color: white;
+                background-color: #4e0ace;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            select.expenseCategory {
+                padding: 8px;
+                font-size: 14px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                display: inline-block;
+            }
+            .expenseList {
+                margin-top: 50px;
+                display: flex;
+                flex-direction: row;
+                gap: 20px;
+            }
+            .expenseItems {
+                margin-top: 30px;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                border: 2px solid lightgray;
+                padding: 20px 5px 10px 5px;
+                border-radius: 10px;
+                height: 400px;
+                overflow-y: scroll;
+                scrollbar-width: none;
+                align-items: center;
+            }
+            .peso {
+                font-size: 100px;
+                color: blue;
+                text-align: center;
+                margin-top: 80px;
+                background-color: rgba(45, 115, 138, 0.3);
+                border-radius: 50%;
+                width: 125px;
+            }
+            .text2 {
+                text-align: center;
+                color: gray;
+                font-size: 20px;
+            }
+            .filterList {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+            .filterList label {
+                font-size: 14px;
+            }
+            .filterList select.filter, .filterList select.filterCategory {
+                padding: 8px;
+                font-size: 14px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                display: inline-block;
+                width: 200px;
+            }
+            .default {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+            }
+            .expenseItemBox {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 10px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                background-color: #f9f9f9;
+                width: 90%;
+                align-items: center;
+            }
+            .expenseItemBox .category {
+                background-color: rgba(156, 198, 19, 0.526);
+                padding: 5px 10px;
+                border-radius: 20px;
+            }
+            .expenseItemBox .deleteButton {
+                color: red;
+                cursor: pointer;
+                font-size: 30px;
+
+            }
+        </style>
+    </head>
+    <body>
+        <div class="title">
+        <p>&#128179;</p>
+        <p>Smart Expense Tracker</p>
+        </div>
+        <p class="text1">Track your spending and take control of your finances</p>
+
+        <div class="TotalOverview">
+        <div class="TotalDiv">
+                <p>Total Expenses</p>
+                <p class="Total">0</p>
+        </div>
+
+        <div class="monthlyDiv">
+            <p>Monthly Expenses</p>
+            <p class="monthly">0</p>
+        </div>
+
+        <div class="Category">
+            <p>Category-wise Expenses</p>
+            <p class="category">0</p>
+        </div>
+    </div>
+
+    <div class="addForm">
+        <p style="font-size: 20px; font-weight: bold;">Add New Expense</p>
+
+        <div class="inputForm">
+            <div class="field">
+            <label for="expenseName">Expense Name:</label>
+            <input type="text" id="expenseName" class="expenseName" placeholder="Expenses"/>
+            </div>
+
+            <div class="field">
+            <label for="expenseAmount">Amount:</label>
+            <input type="number" id="expenseAmount" class="expenseAmount" placeholder="Cost"/>
+            </div>
+
+            <div class="field">
+            <label for="expenseCategory">Category:</label>
+            <select id="expenseCategory" class="expenseCategory">
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Others">Others</option>
+                </select>
+            </div>
+
+            <div class="field">
+            <label for="expenseDate">Date:</label>
+            <input type="date" id="expenseDate" class="expenseDate" />
+            </div>
+        </div>
+
+        <button class="btnAddExpense">Add Expense</button>
+    </div>
+
+    <div class="expenseList">
+        <div class="filterList">
+        <label for="expenseCategoryFilter">Filter by Category:</label>
+        <select id="expenseCategoryFilter" class="filterCategory">
+            <option>All</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Entertainment</option>
+            <option>Utilities</option>
+            <option>Others</option>
+        </select>
+        </div>
+
+        <div class="filterList">
+        <label for="expenseDateFilter">Filter by Date:</label>
+        <select id="expenseDateFilter" class="filter">
+            <option>Today</option>
+            <option>This Week</option>
+            <option>This Month</option>
+            <option>This Year</option>
+            </select>
+            </div>
+
+        <div class="filterList">
+            <label for="expenseAmountFilter">Sort By:</label>
+            <select id="expenseAmountFilter" class="filter">
+                <option>Newest</option>
+                <option>Oldest</option>
+                <option>Highest</option>
+                <option>Lowest</option>
+            </select>
+        </div>
+
+
+    </div>        
+    
+    <div class="expenseItems">
+        <div class="default">
+        <p class="peso">&#8369;</p>
+        <p class="text2">No Expenses Added Yet, Start tracking your spending</p>
+    </div>
+            
+    </div>
+    </body>
+
+    <script>
+        const expenseArray = JSON.parse(localStorage.getItem('expenseItems')) || [];
+        const addButton = document.querySelector('.btnAddExpense');
+        const expenseItemsDiv = document.querySelector('.expenseItems');
+        const expenseCategoryFilter = document.querySelector('.filterCategory');
+
+        if (expenseArray.length === 0) {
+            expenseItemsDiv.innerHTML = `<div class="default"><p class="peso">&#8369;</p>
+                <p class="text2">No Expenses Added Yet, Start tracking your spending</p></div>`;
+        } else {
+            renderTasks();
+            TotalExpenses();
+        }
+        addButton.addEventListener('click', () => {
+            const name = document.querySelector('.expenseName').value;
+            const amount = Number(document.querySelector('.expenseAmount').value);
+            const category = document.querySelector('.expenseCategory').value;
+            const date = document.querySelector('.expenseDate').value;
+
+            const expense = {
+                name: name,
+                amount: amount,
+                category: category,
+                date: date
+            };
+
+            if (name.trim() === '' || isNaN(amount) || amount <= 0 || date === '') {
+                alert('Please fill in all fields with valid data.');
+                return;
+            } else {
+                expenseArray.push(expense);
+                TotalExpenses();
+                renderTasks();
+            }
+           localStorage.setItem('expenseItems', JSON.stringify(expenseArray));
+        });
+
+        function renderTasks() {
+            let html = '';
+
+            for (let i = 0; i < expenseArray.length; i++) {
+                html += `
+                    <div class="expenseItemBox">
+                        <div>
+                        <p>${expenseArray[i].name}</p>
+                        <p>${expenseArray[i].date}</p>
+                        </div>
+                        <p class="category">${expenseArray[i].category}</p>
+                        <p>&#8369;${expenseArray[i].amount}</p>
+                        <p class="deleteButton" onclick="deleteExpense(${i})">&#128465;</p>
+                    </div>
+                `}
+                expenseItemsDiv.innerHTML = html;
+                localStorage.setItem('expenseItems', JSON.stringify(expenseArray));
+
+        }
+
+        function deleteExpense(index) {
+            expenseArray.splice(index, 1);
+            renderTasks();
+            TotalExpenses();
+            localStorage.setItem('expenseItems', JSON.stringify(expenseArray));
+        }
+
+        function TotalExpenses() {
+            let total = 0;
+            for (let i = 0; i < expenseArray.length; i++) {
+                total += expenseArray[i].amount;
+            }
+            document.querySelector('.Total').innerText = `${total}`;
+        }
+        
+        expenseCategoryFilter.addEventListener('change', () => {
+            const selectedCategory = expenseCategoryFilter.value;
+            const filteredExpenses = expenseArray.filter(expense => expense.category === selectedCategory);
+            let html = '';
+
+            for (let i = 0; i < filteredExpenses.length; i++) {
+                html += `
+                    <div class="expenseItemBox">
+                        <div>
+                        <p>${filteredExpenses[i].name}</p>
+                        <p>${filteredExpenses[i].date}</p>
+                        </div>
+                        <p class="category">${filteredExpenses[i].category}</p>
+                        <p>&#8369;${filteredExpenses[i].amount}</p>
+                        <p class="deleteButton" onclick="deleteExpense(${i})">&#128465;</p>
+                    </div>
+                `}
+                expenseItemsDiv.innerHTML = html;
+        });
+        </script>
+</html>

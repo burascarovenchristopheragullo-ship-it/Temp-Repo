@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Gamble</title>
+    </head>
+    <body>
+
+        <input type="numbers" class="balance" readonly>
+        <button class="heads" onclick="betting('heads')">Heads</button> 
+        <button class="tails" onclick="betting('tails')">Tails</button>
+
+        <input type="number" placeholder="Bet" class="bet">
+        <p class="result"></p>
+        <p class="compick"></p>
+        
+        <script>
+            
+            let Balance = document.querySelector('.balance').innerHTML = 100;
+
+            let BetAmount = document.querySelector('.bet').innerHTML
+
+            function betting(pick) {
+                const Computer = Math.floor(Math.random() * 10) + 1;
+
+                if (Computer <= 5) {
+                    Computerpick = 'Heads';
+                    document.querySelector('.compick').innerHTML = 
+                    `Computer pick ${Computerpick}`;
+                } else {
+                    Computerpick = 'Tails';
+                    document.querySelector('.compick').innerHTML = 
+                    `Computer pick ${Computerpick}`;
+                }
+
+                if (pick === 'heads') {
+                    if (Computerpick === 'Heads') {
+                        document.querySelector('.result').innerHTML = 'You Win!'
+                    } else {
+                        document.querySelector('.result').innerHTML = 'You Lose!';
+                    }
+                } else {
+                    if (Computerpick === 'Tails') {
+                        document.querySelector('.result').innerHTML = 'You Win!'
+                    } else {
+                        document.querySelector('.result').innerHTML = 'You Lose!';
+                    }
+                }
+
+                if (result === 'You Win!') {
+                    bet
+                }
+            }
+            
+        </script>
+    </body>
+</html>

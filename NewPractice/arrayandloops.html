@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Array and loops</title>  
+</head>
+<body>
+    <p>Input Task</p>
+         <input placeholder="Task" class="input-task"
+         onkeydown="
+         if (event.key === 'Enter') {
+            addTask();
+            addTodo();
+         }
+         ">
+
+         <input type="date" class="DueDate">
+
+         <button onclick="
+         addTask();
+         addTodo();
+         ">Add</button>
+
+         <div class="js-todo"></div>
+    <script>
+        const todo = [{
+            name: [],
+            due: []
+        }];
+
+        function addTask() {
+        const inputTask = document.querySelector('.input-task');
+        const Date = document.querySelector('.DueDate');
+        const empty = inputTask.value
+        const DATE = Date.value
+
+
+        todo[0].name.push(empty);
+        todo[0].due.push(DATE);
+        console.log(todo[0].name);
+        alert(todo[0].name, todo[0].due);
+
+        inputTask.value = '';
+        Date.value = '';
+        }
+
+        function addTodo() {
+            let AddTodo = '';
+
+            for (let i = 0; i < todo.length; i++) {
+                const todo1 = todo[i];
+                const NAME = todo1.name;
+                const DUE = todo1.due;
+                const html = `<p>
+                    ${NAME}${DUE}
+                    <button style="background-color: red" 
+                    onclick="
+                    todo[0].name.splice(${i}, 1);
+                    todo[0].due.splice(${i}, 1);
+                    addTodo();
+                    ">Delete</button>
+                    </p>`;
+                AddTodo += html;
+            }
+            console.log(AddTodo);
+
+            document.querySelector('.js-todo').innerHTML = 
+            AddTodo;
+        }
+
+        let Num1 = 0;
+
+        while (Num1 < 5) {
+            console.log(Num1);
+            Num1++;
+        }
+    </script>   
+</body>
+</html>

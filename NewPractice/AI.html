@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Practice</title>
+</head>
+<body>
+
+    <p class="Count">0</p>
+    <p class="message"></p>
+
+    <button onclick="counting('plus')">+1</button>
+    <button onclick="counting('minus')">-1</button>
+    <button onclick="reset()">Reset</button>
+    <script>
+
+        let number = 0;
+
+        function counting(UpDown) {
+            const diplayCount = document.querySelector('.Count').innerHTML;
+
+        if (number < 5) {
+            if (UpDown === 'plus') {
+                document.querySelector('.Count').innerHTML = number += 1;
+            } else {
+                if (number > 0 ) {
+                document.querySelector('.Count').innerHTML = number -=1;
+                } else {
+                     document.querySelector('.message').innerHTML = 'Cannot Minus';
+                }
+            }
+        } else {
+            document.querySelector('.message').innerHTML = 'limit reached';
+        }
+            console.log(number);
+        }
+
+        function reset() {
+            if (number === 5) {
+                document.querySelector('.Count').innerHTML = number = 0;
+            }
+            document.querySelector('.message').innerHTML = '';
+        }
+    </script>
+
+</body>
+</html>
